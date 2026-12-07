@@ -402,7 +402,7 @@
       border-radius: var(--radius);
       overflow: hidden;
     }
-    .video-card video {
+    .video-card img {
       display: block;
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -505,11 +505,10 @@
         <span>Halflight 1.0</span>
       </div>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#gallery">4K Gallery</a>
+        <a href="#gallery">Render Gallery</a>
         <a href="#comparisons">Comparisons</a>
         <a href="#films">Walkthroughs</a>
-        <a href="#architecture">Engine &amp; Download</a>
-        <a class="btn btn-primary" href="https://github.com/preslife/halflight/releases/download/v1.0.0/Halflight-1.0-AppleSilicon.dmg" download>Download DMG (2.1 MB)</a>
+        <a href="#architecture">Engine &amp; Quick Start</a>
       </nav>
     </div>
   </header>
@@ -526,8 +525,7 @@
           <code>.blend</code> Cycles shader baking, and hardware <code>AVFoundation</code> MP4 walkthrough export in a 2.1&nbsp;MB installer.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/preslife/halflight/releases/download/v1.0.0/Halflight-1.0-AppleSilicon.dmg" download>Download Halflight 1.0 (.dmg)</a>
-          <a class="btn" href="#gallery">Explore 4K Masters</a>
+          <a class="btn" href="#gallery">Explore the Gallery</a>
           <a class="btn" href="#comparisons">Drag-to-Compare</a>
         </div>
         <div class="stats">
@@ -537,7 +535,7 @@
           <div class="stat"><strong>+57% FPS</strong><span>AuroraEngine Night RT</span></div>
         </div>
       </div>
-      <figure class="hero-frame" style="margin:0" data-full="../renders/st_pancras_03_clock_tower_telephoto_4K.png" data-title="St Pancras Clock Tower Telephoto — 3840×2160, 128 spp, 123.2 s on M1 Pro">
+      <figure class="hero-frame" style="margin:0" data-full="media/st_pancras_clock_tower.jpg" data-title="St Pancras Clock Tower Telephoto — 3840×2160, 128 spp, 123.2 s on M1 Pro">
         <img src="media/st_pancras_clock_tower.jpg" alt="St Pancras Clock Tower Telephoto rendered in Halflight 4K" fetchpriority="high" />
         <figcaption class="hero-caption">
           <span>St Pancras Clock Tower — 21.5M Triangles, Direct .blend Import</span>
@@ -550,8 +548,8 @@
     <section id="gallery">
       <div class="section-head">
         <div>
-          <h2>Curated 4K &amp; Cinema Masters</h2>
-          <p class="sub">Every image below was rendered natively on an Apple M1 Pro (32 GB, Metal 3.1) using Halflight. Click any render to inspect in full lightbox or open the lossless master PNG.</p>
+          <h2>Architectural Render Gallery</h2>
+          <p class="sub">Every image below was rendered natively on an Apple M1 Pro (32 GB, Metal 3.1) using Halflight. Click any render for a larger preview. Architectural packs shown are sold separately. The Gothic Cathedral demo is included with Halflight.</p>
         </div>
         <div class="filters" role="group" aria-label="Filter gallery by category">
           <button class="filter-btn" data-filter="all" aria-pressed="true">All (14)</button>
@@ -563,7 +561,7 @@
 
       <div class="grid" id="gallery-grid">
         <article class="card" data-cat="landmarks architecture">
-          <button class="thumb-btn" data-full="../renders/st_pancras_03_clock_tower_telephoto_4K.png" data-title="St Pancras Clock Tower Telephoto (3840×2160, 128 spp)">
+          <button class="thumb-btn" data-full="media/st_pancras_clock_tower.jpg" data-title="St Pancras Clock Tower Telephoto (3840×2160, 128 spp)">
             <img src="media/st_pancras_clock_tower.jpg" alt="St Pancras Clock Tower Telephoto 4K" loading="lazy" decoding="async" />
           </button>
           <div class="card-body">
@@ -574,7 +572,7 @@
         </article>
 
         <article class="card" data-cat="landmarks architecture">
-          <button class="thumb-btn" data-full="../renders/st_pancras_01_hotel_clock_golden_4K.png" data-title="St Pancras Hotel & Clock Tower Elevation (3840×2160, 128 spp)">
+          <button class="thumb-btn" data-full="media/st_pancras_elevation.jpg" data-title="St Pancras Hotel & Clock Tower Elevation (3840×2160, 128 spp)">
             <img src="media/st_pancras_elevation.jpg" alt="St Pancras Hotel & Clock Tower Elevation 4K" loading="lazy" decoding="async" />
           </button>
           <div class="card-body">
@@ -585,7 +583,7 @@
         </article>
 
         <article class="card" data-cat="landmarks architecture">
-          <button class="thumb-btn" data-full="../renders/st_pancras_02_euston_bluehour_4K.png" data-title="St Pancras Euston Road Blue Hour (3840×2160, 128 spp)">
+          <button class="thumb-btn" data-full="media/st_pancras_bluehour.jpg" data-title="St Pancras Euston Road Blue Hour (3840×2160, 128 spp)">
             <img src="media/st_pancras_bluehour.jpg" alt="St Pancras Euston Road Blue Hour 4K" loading="lazy" decoding="async" />
           </button>
           <div class="card-body">
@@ -596,7 +594,7 @@
         </article>
 
         <article class="card" data-cat="landmarks architecture">
-          <button class="thumb-btn" data-full="../renders/tower_bridge_bluehour_4K.png" data-title="Tower Bridge London — Blue Hour Twilight (3840×2160, 128 spp)">
+          <button class="thumb-btn" data-full="media/tower_bridge_bluehour.jpg" data-title="Tower Bridge London — Blue Hour Twilight (3840×2160, 128 spp)">
             <img src="media/tower_bridge_bluehour.jpg" alt="Tower Bridge Blue Hour 4K" loading="lazy" decoding="async" />
           </button>
           <div class="card-body">
@@ -607,7 +605,7 @@
         </article>
 
         <article class="card" data-cat="landmarks architecture">
-          <button class="thumb-btn" data-full="../renders/tower_bridge_daylight_4K.png" data-title="Tower Bridge London — Daylight Panorama (3840×2160, 128 spp)">
+          <button class="thumb-btn" data-full="media/tower_bridge_daylight.jpg" data-title="Tower Bridge London — Daylight Panorama (3840×2160, 128 spp)">
             <img src="media/tower_bridge_daylight.jpg" alt="Tower Bridge Daylight Panorama 4K" loading="lazy" decoding="async" />
           </button>
           <div class="card-body">
@@ -618,7 +616,7 @@
         </article>
 
         <article class="card" data-cat="architecture">
-          <button class="thumb-btn" data-full="../renders/calyx_reflecting_court_m10_2400x1500.png" data-title="Calyx Forum — Reflecting Court (2400×1500, 128 spp)">
+          <button class="thumb-btn" data-full="media/calyx_reflecting_court.jpg" data-title="Calyx Forum — Reflecting Court (2400×1500, 128 spp)">
             <img src="media/calyx_reflecting_court.jpg" alt="Calyx Forum Reflecting Court" loading="lazy" decoding="async" />
           </button>
           <div class="card-body">
@@ -629,7 +627,7 @@
         </article>
 
         <article class="card" data-cat="interiors architecture">
-          <button class="thumb-btn" data-full="../renders/calyx_tidal_forms_m10_2400x1500.png" data-title="Calyx Forum — Tidal Forms Gallery (2400×1500, 128 spp)">
+          <button class="thumb-btn" data-full="media/calyx_tidal_forms.jpg" data-title="Calyx Forum — Tidal Forms Gallery (2400×1500, 128 spp)">
             <img src="media/calyx_tidal_forms.jpg" alt="Calyx Forum Tidal Forms Gallery" loading="lazy" decoding="async" />
           </button>
           <div class="card-body">
@@ -640,7 +638,7 @@
         </article>
 
         <article class="card" data-cat="interiors">
-          <button class="thumb-btn" data-full="../renders/calyx_auditorium_m10_2400x1500.png" data-title="Calyx Forum — Lecture Auditorium (2400×1500, 128 spp)">
+          <button class="thumb-btn" data-full="media/calyx_auditorium.jpg" data-title="Calyx Forum — Lecture Auditorium (2400×1500, 128 spp)">
             <img src="media/calyx_auditorium.jpg" alt="Calyx Forum Lecture Auditorium" loading="lazy" decoding="async" />
           </button>
           <div class="card-body">
@@ -651,7 +649,7 @@
         </article>
 
         <article class="card" data-cat="interiors architecture">
-          <button class="thumb-btn" data-full="../renders/textile_tree_atrium_m10_master_4K.png" data-title="Textile Tree Atrium — 4K Cinema Master (3840×2160, 128 spp)">
+          <button class="thumb-btn" data-full="media/textile_tree_atrium.jpg" data-title="Textile Tree Atrium — 4K Cinema Master (3840×2160, 128 spp)">
             <img src="media/textile_tree_atrium.jpg" alt="Textile Tree Atrium 4K" loading="lazy" decoding="async" />
           </button>
           <div class="card-body">
@@ -662,7 +660,7 @@
         </article>
 
         <article class="card" data-cat="interiors landmarks">
-          <button class="thumb-btn" data-full="../renders/booking_office_m8_master.png" data-title="Booking Office 1869 — Leica Cinema Master (1800×2232, 192 spp)">
+          <button class="thumb-btn" data-full="media/booking_office_m8.jpg" data-title="Booking Office 1869 — Leica Cinema Master (1800×2232, 192 spp)">
             <img src="media/booking_office_m8.jpg" alt="Booking Office 1869 Master" loading="lazy" decoding="async" />
           </button>
           <div class="card-body">
@@ -673,7 +671,7 @@
         </article>
 
         <article class="card" data-cat="interiors landmarks">
-          <button class="thumb-btn" data-full="../renders/st_pancras_05_grand_staircase_1440p.png" data-title="St Pancras Grand Staircase (2560×1440, 128 spp)">
+          <button class="thumb-btn" data-full="media/st_pancras_staircase.jpg" data-title="St Pancras Grand Staircase (2560×1440, 128 spp)">
             <img src="media/st_pancras_staircase.jpg" alt="St Pancras Grand Staircase 1440p" loading="lazy" decoding="async" />
           </button>
           <div class="card-body">
@@ -684,7 +682,7 @@
         </article>
 
         <article class="card" data-cat="architecture">
-          <button class="thumb-btn" data-full="../renders/market_cafe_halflight_final_1080p.png" data-title="Market Café — Universal .blend Auto-Import (1920×1080, 64 spp)">
+          <button class="thumb-btn" data-full="media/market_cafe.jpg" data-title="Market Café — Universal .blend Auto-Import (1920×1080, 64 spp)">
             <img src="media/market_cafe.jpg" alt="Market Cafe 1080p" loading="lazy" decoding="async" />
           </button>
           <div class="card-body">
@@ -695,7 +693,7 @@
         </article>
 
         <article class="card" data-cat="architecture">
-          <button class="thumb-btn" data-full="../renders/mews_courtyard_m8_master.png" data-title="Mews Conservatory Courtyard (1800×2250, 192 spp)">
+          <button class="thumb-btn" data-full="media/mews_courtyard_m8.jpg" data-title="Mews Conservatory Courtyard (1800×2250, 192 spp)">
             <img src="media/mews_courtyard_m8.jpg" alt="Mews Conservatory Courtyard" loading="lazy" decoding="async" />
           </button>
           <div class="card-body">
@@ -706,7 +704,7 @@
         </article>
 
         <article class="card" data-cat="interiors architecture">
-          <button class="thumb-btn" data-full="../renders/cathedral_m9_cinema_1440p.png" data-title="Pure-Rust Gothic Cathedral (2560×1440, 160 spp)">
+          <button class="thumb-btn" data-full="media/cathedral_cinema.jpg" data-title="Pure-Rust Gothic Cathedral (2560×1440, 160 spp)">
             <img src="media/cathedral_cinema.jpg" alt="Pure-Rust Gothic Cathedral 1440p" loading="lazy" decoding="async" />
           </button>
           <div class="card-body">
@@ -794,16 +792,14 @@
     <section id="films">
       <div class="section-head">
         <div>
-          <h2>Native Hardware Walkthrough Films</h2>
-          <p class="sub">Encoded straight from Metal GPU textures to H.264 MP4 via macOS <code>AVFoundation</code> / VideoToolbox — zero <code>ffmpeg</code> required.</p>
+          <h2>Walkthrough Preview Stills</h2>
+          <p class="sub">These stills preview walkthrough projects exported from Metal GPU textures to H.264 MP4 via macOS <code>AVFoundation</code> / VideoToolbox — zero <code>ffmpeg</code> required.</p>
         </div>
       </div>
 
       <div class="video-grid">
         <div class="video-card">
-          <video controls playsinline preload="metadata" poster="media/calyx_reflecting_court.jpg">
-            <source src="../renders/calyx_forum_walkthrough_1080p.mp4" type="video/mp4" />
-          </video>
+          <img src="media/calyx_reflecting_court.jpg" alt="Architectural walkthrough preview still" loading="lazy" />
           <div class="video-body">
             <div class="card-top"><h3>Calyx Forum — Live ReSTIR Walkthrough</h3><span class="tag">1080p • 30 FPS • 16.9 s export</span></div>
             <p>Smooth Catmull-Rom camera spline gliding through the 7.2M-triangle architectural forum in real-time ReSTIR DI + MetalFX Temporal mode.</p>
@@ -811,9 +807,7 @@
         </div>
 
         <div class="video-card">
-          <video controls playsinline preload="metadata" poster="media/market_cafe.jpg">
-            <source src="../renders/market_cafe_cinema_720p.mp4" type="video/mp4" />
-          </video>
+          <img src="media/market_cafe.jpg" alt="Architectural walkthrough preview still" loading="lazy" />
           <div class="video-body">
             <div class="card-top"><h3>Market Café — Path-Traced Cinema Orbit</h3><span class="tag">720p • 24 FPS • 8 spp PT</span></div>
             <p>Direct <code>.blend</code> import rendered as a converged multi-bounce path-traced film with cinema ease and physical Cycles area lights.</p>
@@ -829,7 +823,6 @@
           <h2>Engine Architecture &amp; Quick Start</h2>
           <p class="sub">Everything runs natively on Apple Silicon Metal 3.1 with zero cloud fees and zero third-party engine runtime.</p>
         </div>
-        <a class="btn btn-primary" href="https://github.com/preslife/halflight/releases/download/v1.0.0/Halflight-1.0-AppleSilicon.dmg" download>Download Halflight-1.0-AppleSilicon.dmg</a>
       </div>
 
       <div class="info-grid">
@@ -873,11 +866,11 @@
   </footer>
 
   <!-- Native HTML5 Modal Lightbox -->
-  <dialog id="lightbox" aria-label="Full resolution image preview">
+  <dialog id="lightbox" aria-label="Render preview">
     <div class="lb-bar">
       <span class="lb-title" id="lb-title"></span>
       <div class="lb-actions">
-        <a class="btn" id="lb-full-link" href="#" target="_blank" rel="noopener">Open Full 4K PNG</a>
+        <a class="btn" id="lb-full-link" href="#" target="_blank" rel="noopener">Open Preview Image</a>
         <button class="btn" id="lb-close" type="button" aria-label="Close preview">Close</button>
       </div>
     </div>

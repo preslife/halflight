@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Halflight 1.0 — Apple Silicon Native Metal 3.1 Photorealistic Studio</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #11151e;
+      --surface-2: #171c28;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f3f5fa;
+      --muted: #98a2b5;
+      --gold: #e5b769;
+      --gold-dim: rgba(229, 183, 105, 0.16);
+      --accent: #7aa7ff;
+      --radius: 16px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 620px at 18% -10%, rgba(229, 183, 105, 0.11), transparent 60%),
+        radial-gradient(900px 560px at 88% 0%, rgba(92, 134, 232, 0.10), transparent 62%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      background: rgba(9, 11, 16, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+    }
+    .nav-links a { color: var(--muted); transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: #120e07; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.32); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #f0c980, #d49d47);
+      color: #120e07;
+      border-color: transparent;
+      box-shadow: 0 10px 28px rgba(229, 183, 105, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(229, 183, 105, 0.34);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 18px 0 16px;
+      font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+    .lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 56ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .stat span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .hero-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      background: #0d1017;
+      cursor: zoom-in;
+    }
+    .hero-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .hero-caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(9, 11, 16, 0.76);
+      backdrop-filter: blur(12px);
+      font-size: 0.82rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hero-caption span:last-child { color: var(--gold); font-variant-numeric: tabular-nums; }
+
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+      letter-spacing: -0.025em;
+    }
+    .sub { margin: 0; color: var(--muted); font-size: 0.96rem; max-width: 65ch; }
+
+    /* Filter pills */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 550;
+      cursor: pointer;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--gold-dim);
+      border-color: rgba(229, 183, 105, 0.5);
+      color: var(--gold);
+    }
+
+    /* Gallery Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .card[hidden] { display: none; }
+    .thumb-btn {
+      padding: 0;
+      border: 0;
+      background: #0c0f16;
+      cursor: zoom-in;
+      display: block;
+      width: 100%;
+      overflow: hidden;
+    }
+    .thumb-btn img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .thumb-btn img { transform: scale(1.025); }
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .card h3 { margin: 0; font-size: 1.02rem; letter-spacing: -0.015em; }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 0.87rem; }
+    .meta {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Before/After Comparator */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 24px;
+    }
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .compare-stage {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0a0c12;
+      aspect-ratio: 16 / 9;
+      user-select: none;
+      --pos: 50%;
+    }
+    .compare-stage.portrait { aspect-ratio: 4 / 5; max-height: 540px; margin: 0 auto; width: 100%; }
+    .compare-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .compare-stage .img-after {
+      clip-path: inset(0 0 0 var(--pos));
+    }
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--pos);
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 12px rgba(0,0,0,0.8);
+      pointer-events: none;
+    }
+    .compare-divider::after {
+      content: "↔";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(12, 15, 22, 0.9);
+      border: 1.5px solid #fff;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+    }
+    .compare-label {
+      position: absolute;
+      top: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(9, 11, 16, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.16);
+      pointer-events: none;
+    }
+    .compare-label.left { left: 12px; color: #dbe2f0; }
+    .compare-label.right { right: 12px; color: var(--gold); }
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+
+    /* Walkthrough Videos */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 24px;
+    }
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .video-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .video-body { padding: 16px 20px 20px; }
+    .video-body h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .video-body p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+    /* Architecture & Shortcuts */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .info-card h3 { margin: 0 0 10px; font-size: 1rem; color: var(--gold); }
+    .info-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.89rem; }
+    .info-card li { margin-bottom: 6px; }
+    kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    /* Lightbox Dialog */
+    dialog#lightbox {
+      max-width: min(94vw, 1520px);
+      max-height: 92vh;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      background: #0c0f16;
+      color: var(--text);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.82);
+      overflow: hidden;
+    }
+    dialog#lightbox::backdrop {
+      background: rgba(5, 7, 11, 0.84);
+      backdrop-filter: blur(10px);
+    }
+    .lb-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      gap: 14px;
+    }
+    .lb-title { font-weight: 600; font-size: 0.95rem; }
+    .lb-actions { display: flex; align-items: center; gap: 10px; }
+    .lb-img-wrap {
+      display: grid;
+      place-items: center;
+      background: #06080c;
+      max-height: calc(92vh - 58px);
+      overflow: auto;
+    }
+    .lb-img-wrap img {
+      max-width: 100%;
+      max-height: calc(92vh - 60px);
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    footer {
+      padding: 36px 0 54px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding-top: 36px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .compare-grid, .video-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <img src="media/icon_256.png" alt="Halflight app icon" width="34" height="34" />
+        <span>Halflight 1.0</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#gallery">4K Gallery</a>
+        <a href="#comparisons">Comparisons</a>
+        <a href="#films">Walkthroughs</a>
+        <a href="#architecture">Engine &amp; Download</a>
+        <a class="btn btn-primary" href="https://github.com/preslife/halflight/releases/download/v1.0.0/Halflight-1.0-AppleSilicon.dmg" download>Download DMG (2.1 MB)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero" style="border-top: 0;">
+      <div>
+        <span class="pill">Apple Silicon Metal 3.1 • Rust + Obj-C++</span>
+        <h1>Native 4K Path Tracing &amp; Live ReSTIR Studio for Mac</h1>
+        <p class="lead">
+          Zero Electron. Zero Unity. Zero Unreal. Built from scratch in native Rust and Metal 3.1 for Apple Silicon —
+          combining an 8-bounce Cycles-caliber 4K path tracer, real-time Spatiotemporal ReSTIR DI, automatic Blender
+          <code>.blend</code> Cycles shader baking, and hardware <code>AVFoundation</code> MP4 walkthrough export in a 2.1&nbsp;MB installer.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/preslife/halflight/releases/download/v1.0.0/Halflight-1.0-AppleSilicon.dmg" download>Download Halflight 1.0 (.dmg)</a>
+          <a class="btn" href="#gallery">Explore 4K Masters</a>
+          <a class="btn" href="#comparisons">Drag-to-Compare</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>21.5M tris</strong><span>St Pancras in 3.5 s BVH</span></div>
+          <div class="stat"><strong>8-Bounce PT</strong><span>Native 4K AgX + MIS</span></div>
+          <div class="stat"><strong>2.13 MB</strong><span>Self-contained DMG</span></div>
+          <div class="stat"><strong>+57% FPS</strong><span>AuroraEngine Night RT</span></div>
+        </div>
+      </div>
+      <figure class="hero-frame" style="margin:0" data-full="../renders/st_pancras_03_clock_tower_telephoto_4K.png" data-title="St Pancras Clock Tower Telephoto — 3840×2160, 128 spp, 123.2 s on M1 Pro">
+        <img src="media/st_pancras_clock_tower.jpg" alt="St Pancras Clock Tower Telephoto rendered in Halflight 4K" fetchpriority="high" />
+        <figcaption class="hero-caption">
+          <span>St Pancras Clock Tower — 21.5M Triangles, Direct .blend Import</span>
+          <span>4K • 128 spp • 123 s</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 4K Curated Gallery -->
+    <section id="gallery">
+      <div class="section-head">
+        <div>
+          <h2>Curated 4K &amp; Cinema Masters</h2>
+          <p class="sub">Every image below was rendered natively on an Apple M1 Pro (32 GB, Metal 3.1) using Halflight. Click any render to inspect in full lightbox or open the lossless master PNG.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter gallery by category">
+          <button class="filter-btn" data-filter="all" aria-pressed="true">All (14)</button>
+          <button class="filter-btn" data-filter="architecture" aria-pressed="false">Architecture</button>
+          <button class="filter-btn" data-filter="interiors" aria-pressed="false">Interiors</button>
+          <button class="filter-btn" data-filter="landmarks" aria-pressed="false">London Landmarks</button>
+        </div>
+      </div>
+
+      <div class="grid" id="gallery-grid">
+        <article class="card" data-cat="landmarks architecture">
+          <button class="thumb-btn" data-full="../renders/st_pancras_03_clock_tower_telephoto_4K.png" data-title="St Pancras Clock Tower Telephoto (3840×2160, 128 spp)">
+            <img src="media/st_pancras_clock_tower.jpg" alt="St Pancras Clock Tower Telephoto 4K" loading="lazy" decoding="async" />
+          </button>
+          <div class="card-body">
+            <div class="card-top"><h3>St Pancras — Clock Tower Telephoto</h3><span class="tag">4K • 128 spp</span></div>
+            <p>Direct <code>.blend</code> import with 24K gold conductor guard, honey Ancaster limestone, cool Welsh slate, and Cycles Principled v2 multi-scattering GGX.</p>
+            <div class="meta"><span>21.5M tris • 256 active lights</span><span>123.2 s on M1 Pro</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="landmarks architecture">
+          <button class="thumb-btn" data-full="../renders/st_pancras_01_hotel_clock_golden_4K.png" data-title="St Pancras Hotel & Clock Tower Elevation (3840×2160, 128 spp)">
+            <img src="media/st_pancras_elevation.jpg" alt="St Pancras Hotel & Clock Tower Elevation 4K" loading="lazy" decoding="async" />
+          </button>
+          <div class="card-body">
+            <div class="card-top"><h3>St Pancras — Hotel &amp; Clock Tower Elevation</h3><span class="tag">4K • 128 spp</span></div>
+            <p>Full Victorian Gothic frontage with Barlow glass train shed, recursive Blender collection lights (1,028 total), and balanced HDRI sky bounce.</p>
+            <div class="meta"><span>21.5M tris • 57 PBR textures</span><span>3.5 s Metal BVH</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="landmarks architecture">
+          <button class="thumb-btn" data-full="../renders/st_pancras_02_euston_bluehour_4K.png" data-title="St Pancras Euston Road Blue Hour (3840×2160, 128 spp)">
+            <img src="media/st_pancras_bluehour.jpg" alt="St Pancras Euston Road Blue Hour 4K" loading="lazy" decoding="async" />
+          </button>
+          <div class="card-body">
+            <div class="card-top"><h3>St Pancras — Euston Road Blue Hour</h3><span class="tag">4K • Blue Hour</span></div>
+            <p>Rain-slicked Euston Road reflecting illuminated hotel arcades, Victorian streetlamps, and gilded clock spires under twilight skies.</p>
+            <div class="meta"><span>21.5M tris • Wet clearcoat road</span><span>Native 4K</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="landmarks architecture">
+          <button class="thumb-btn" data-full="../renders/tower_bridge_bluehour_4K.png" data-title="Tower Bridge London — Blue Hour Twilight (3840×2160, 128 spp)">
+            <img src="media/tower_bridge_bluehour.jpg" alt="Tower Bridge Blue Hour 4K" loading="lazy" decoding="async" />
+          </button>
+          <div class="card-body">
+            <div class="card-top"><h3>Tower Bridge London — Blue Hour</h3><span class="tag">4K • 128 spp</span></div>
+            <p>14.7M triangles with 64 directional architectural floodlights, analytical River Thames swells, and Leica optical halation.</p>
+            <div class="meta"><span>14.7M tris • 826 ms BVH</span><span>95.1 s on M1 Pro</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="landmarks architecture">
+          <button class="thumb-btn" data-full="../renders/tower_bridge_daylight_4K.png" data-title="Tower Bridge London — Daylight Panorama (3840×2160, 128 spp)">
+            <img src="media/tower_bridge_daylight.jpg" alt="Tower Bridge Daylight Panorama 4K" loading="lazy" decoding="async" />
+          </button>
+          <div class="card-body">
+            <div class="card-top"><h3>Tower Bridge London — Daylight</h3><span class="tag">4K • 128 spp</span></div>
+            <p>2D CDF HDRI Multiple Importance Sampling with real tidal foam wakes, Cornish granite towers, and crisp daylight sky reflections.</p>
+            <div class="meta"><span>13.9M tris • 4K HDRI MIS</span><span>87.5 s on M1 Pro</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="architecture">
+          <button class="thumb-btn" data-full="../renders/calyx_reflecting_court_m10_2400x1500.png" data-title="Calyx Forum — Reflecting Court (2400×1500, 128 spp)">
+            <img src="media/calyx_reflecting_court.jpg" alt="Calyx Forum Reflecting Court" loading="lazy" decoding="async" />
+          </button>
+          <div class="card-body">
+            <div class="card-top"><h3>Calyx Forum — Reflecting Court</h3><span class="tag">2400×1500 • 128 spp</span></div>
+            <p>32 mm mullioned glass looking straight into warm Douglas-fir timber vaults, standing-seam copper roofs, and mirror reflecting pool.</p>
+            <div class="meta"><span>7.2M tris • 47 physical lights</span><span>182.5 s • 460 ms BVH</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="interiors architecture">
+          <button class="thumb-btn" data-full="../renders/calyx_tidal_forms_m10_2400x1500.png" data-title="Calyx Forum — Tidal Forms Gallery (2400×1500, 128 spp)">
+            <img src="media/calyx_tidal_forms.jpg" alt="Calyx Forum Tidal Forms Gallery" loading="lazy" decoding="async" />
+          </button>
+          <div class="card-body">
+            <div class="card-top"><h3>Calyx Forum — Tidal Forms Gallery</h3><span class="tag">Interior • 128 spp</span></div>
+            <p>Sunlit vaulted ribbed timber ceiling with bronze sculpture speculars and natural multi-bounce daylight transport.</p>
+            <div class="meta"><span>7.2M tris • 8-bounce GI</span><span>2400×1500</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="interiors">
+          <button class="thumb-btn" data-full="../renders/calyx_auditorium_m10_2400x1500.png" data-title="Calyx Forum — Lecture Auditorium (2400×1500, 128 spp)">
+            <img src="media/calyx_auditorium.jpg" alt="Calyx Forum Lecture Auditorium" loading="lazy" decoding="async" />
+          </button>
+          <div class="card-body">
+            <div class="card-top"><h3>Calyx Forum — Lecture Auditorium</h3><span class="tag">Interior • 128 spp</span></div>
+            <p>Warm multi-light acoustic hall featuring 238 mohair chairs shaded with Estevez-Kulla Charlie microfiber sheen.</p>
+            <div class="meta"><span>47 physical Cycles lights</span><span>213.7 s</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="interiors architecture">
+          <button class="thumb-btn" data-full="../renders/textile_tree_atrium_m10_master_4K.png" data-title="Textile Tree Atrium — 4K Cinema Master (3840×2160, 128 spp)">
+            <img src="media/textile_tree_atrium.jpg" alt="Textile Tree Atrium 4K" loading="lazy" decoding="async" />
+          </button>
+          <div class="card-body">
+            <div class="card-top"><h3>Textile Tree Atrium</h3><span class="tag">4K • 128 spp</span></div>
+            <p>Decoupled skylight exposure, backlit woven textile transmission, Charlie fabric sheen, and 46 stratified interior pendant lights.</p>
+            <div class="meta"><span>5.68M tris • 758 ms BVH</span><span>Native 4K Master</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="interiors landmarks">
+          <button class="thumb-btn" data-full="../renders/booking_office_m8_master.png" data-title="Booking Office 1869 — Leica Cinema Master (1800×2232, 192 spp)">
+            <img src="media/booking_office_m8.jpg" alt="Booking Office 1869 Master" loading="lazy" decoding="async" />
+          </button>
+          <div class="card-body">
+            <div class="card-top"><h3>Booking Office 1869 (St Pancras)</h3><span class="tag">4 MP • 192 spp</span></div>
+            <p>Dual-lobe clearcoat waxed herringbone parquet, Nero Portoro marble counter, 72 physical lamps, and backlit tropical palm fronds.</p>
+            <div class="meta"><span>72 physical lights • Leica optics</span><span>251.1 s</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="interiors landmarks">
+          <button class="thumb-btn" data-full="../renders/st_pancras_05_grand_staircase_1440p.png" data-title="St Pancras Grand Staircase (2560×1440, 128 spp)">
+            <img src="media/st_pancras_staircase.jpg" alt="St Pancras Grand Staircase 1440p" loading="lazy" decoding="async" />
+          </button>
+          <div class="card-body">
+            <div class="card-top"><h3>St Pancras — Grand Staircase</h3><span class="tag">1440p • 128 spp</span></div>
+            <p>Direct interior photo-match camera from the full 21.5M-triangle St Pancras master model with vaulted Gothic masonry and wrought ironwork.</p>
+            <div class="meta"><span>21.5M tris • Interior GI</span><span>2560×1440</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="architecture">
+          <button class="thumb-btn" data-full="../renders/market_cafe_halflight_final_1080p.png" data-title="Market Café — Universal .blend Auto-Import (1920×1080, 64 spp)">
+            <img src="media/market_cafe.jpg" alt="Market Cafe 1080p" loading="lazy" decoding="async" />
+          </button>
+          <div class="card-body">
+            <div class="card-top"><h3>Market Café — Zero-Config .blend Import</h3><span class="tag">1080p • 64 spp</span></div>
+            <p>Dragged straight from Blender with automatic GPU Cycles baking, exact Cycles area-light spread normalization, and lacy wisteria foliage.</p>
+            <div class="meta"><span>628K tris • 54 ms BVH</span><span>29.6 s on M1 Pro</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="architecture">
+          <button class="thumb-btn" data-full="../renders/mews_courtyard_m8_master.png" data-title="Mews Conservatory Courtyard (1800×2250, 192 spp)">
+            <img src="media/mews_courtyard_m8.jpg" alt="Mews Conservatory Courtyard" loading="lazy" decoding="async" />
+          </button>
+          <div class="card-body">
+            <div class="card-top"><h3>Mews Conservatory Courtyard</h3><span class="tag">4 MP • 192 spp</span></div>
+            <p>7.77M triangles of 3D height-displaced masonry, rain-washed granite cobblestones, and photogrammetry botanicals.</p>
+            <div class="meta"><span>7.77M tris • 41 scanned PBR maps</span><span>553 ms BVH</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="interiors architecture">
+          <button class="thumb-btn" data-full="../renders/cathedral_m9_cinema_1440p.png" data-title="Pure-Rust Gothic Cathedral (2560×1440, 160 spp)">
+            <img src="media/cathedral_cinema.jpg" alt="Pure-Rust Gothic Cathedral 1440p" loading="lazy" decoding="async" />
+          </button>
+          <div class="card-body">
+            <div class="card-top"><h3>Gothic Cathedral (100% Pure Rust)</h3><span class="tag">1440p • 160 spp</span></div>
+            <p>Built-in procedural cathedral generated entirely from Rust code (zero Blender, zero external assets) with volumetric god-rays and damp flagstones.</p>
+            <div class="meta"><span>45.4 ms BVH • Zero external files</span><span>159.9 s</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Comparisons -->
+    <section id="comparisons">
+      <div class="section-head">
+        <div>
+          <h2>Interactive Before/After &amp; Cycles Comparisons</h2>
+          <p class="sub">Drag the divider handle left and right to compare Halflight head-to-head against Blender Cycles offline renders and AuroraEngine's pre-Halflight night renderer.</p>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card">
+          <div>
+            <div class="card-top"><h3>Textile Tree Atrium — Cycles vs. Halflight 4K</h3><span class="tag">3.5× More Samples, Faster</span></div>
+            <p class="sub" style="font-size:0.86rem;margin-top:4px;">Left: Blender Cycles reference (36 spp, 269 s). Right: Halflight 8-bounce Metal 3.1 master (128 spp).</p>
+          </div>
+          <div class="compare-stage">
+            <img src="media/ref_cycles_atrium.jpg" alt="Blender Cycles reference of Textile Tree Atrium" loading="lazy" />
+            <img class="img-after" src="media/textile_tree_atrium.jpg" alt="Halflight 4K render of Textile Tree Atrium" loading="lazy" />
+            <div class="compare-divider"></div>
+            <span class="compare-label left">Cycles Reference</span>
+            <span class="compare-label right">Halflight 4K</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare Cycles reference and Halflight 4K for Textile Tree Atrium" />
+          </div>
+        </div>
+
+        <div class="compare-card">
+          <div>
+            <div class="card-top"><h3>AuroraEngine Night Street — Before vs. Halflight</h3><span class="tag">+57% Faster • Zero Streaks</span></div>
+            <p class="sub" style="font-size:0.86rem;margin-top:4px;">Left: Old screen-space <code>lamp_shadow</code> (47.6 ms median, grainy streaks). Right: Halflight ReSTIR DI + wet reflections + midnight sky (30.3 ms median).</p>
+          </div>
+          <div class="compare-stage">
+            <img src="media/aurora_before_night.jpg" alt="AuroraEngine night street before Halflight integration" loading="lazy" />
+            <img class="img-after" src="media/aurora_after_night_rt.jpg" alt="AuroraEngine night street with Halflight ReSTIR DI" loading="lazy" />
+            <div class="compare-divider"></div>
+            <span class="compare-label left">Before (Old Aurora)</span>
+            <span class="compare-label right">After (Halflight RT)</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare AuroraEngine night street before and after Halflight" />
+          </div>
+        </div>
+
+        <div class="compare-card">
+          <div>
+            <div class="card-top"><h3>Booking Office 1869 — Cycles vs. Halflight M8</h3><span class="tag">4× Resolution • Leica Optics</span></div>
+            <p class="sub" style="font-size:0.86rem;margin-top:4px;">Left: Offline Cycles render (900×1116). Right: Halflight 1800×2232 (192 spp) with dual-lobe clearcoat parquet and Portoro marble.</p>
+          </div>
+          <div class="compare-stage portrait">
+            <img src="media/ref_cycles_booking.jpg" alt="Cycles reference of Booking Office 1869" loading="lazy" />
+            <img class="img-after" src="media/booking_office_m8.jpg" alt="Halflight M8 render of Booking Office 1869" loading="lazy" />
+            <div class="compare-divider"></div>
+            <span class="compare-label left">Cycles Reference</span>
+            <span class="compare-label right">Halflight 192 spp</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare Cycles reference and Halflight M8 for Booking Office 1869" />
+          </div>
+        </div>
+
+        <div class="compare-card">
+          <div>
+            <div class="card-top"><h3>AuroraEngine Night — Before vs. Halflight Cinema PT</h3><span class="tag">3-Bounce • Zero Speckles</span></div>
+            <p class="sub" style="font-size:0.86rem;margin-top:4px;">Left: Old Aurora night street. Right: On-demand Halflight Cinema 3-bounce hardware path tracer (press <code>H</code> in <code>Aurora.app</code>).</p>
+          </div>
+          <div class="compare-stage">
+            <img src="media/aurora_before_night.jpg" alt="AuroraEngine night street before Halflight" loading="lazy" />
+            <img class="img-after" src="media/aurora_after_night_pt64.jpg" alt="AuroraEngine night street in Halflight Cinema 64-spp PT" loading="lazy" />
+            <div class="compare-divider"></div>
+            <span class="compare-label left">Before (Old Aurora)</span>
+            <span class="compare-label right">Halflight Cinema PT</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare AuroraEngine before and Halflight Cinema PT" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Native AVFoundation Walkthrough Films -->
+    <section id="films">
+      <div class="section-head">
+        <div>
+          <h2>Native Hardware Walkthrough Films</h2>
+          <p class="sub">Encoded straight from Metal GPU textures to H.264 MP4 via macOS <code>AVFoundation</code> / VideoToolbox — zero <code>ffmpeg</code> required.</p>
+        </div>
+      </div>
+
+      <div class="video-grid">
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="media/calyx_reflecting_court.jpg">
+            <source src="../renders/calyx_forum_walkthrough_1080p.mp4" type="video/mp4" />
+          </video>
+          <div class="video-body">
+            <div class="card-top"><h3>Calyx Forum — Live ReSTIR Walkthrough</h3><span class="tag">1080p • 30 FPS • 16.9 s export</span></div>
+            <p>Smooth Catmull-Rom camera spline gliding through the 7.2M-triangle architectural forum in real-time ReSTIR DI + MetalFX Temporal mode.</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="media/market_cafe.jpg">
+            <source src="../renders/market_cafe_cinema_720p.mp4" type="video/mp4" />
+          </video>
+          <div class="video-body">
+            <div class="card-top"><h3>Market Café — Path-Traced Cinema Orbit</h3><span class="tag">720p • 24 FPS • 8 spp PT</span></div>
+            <p>Direct <code>.blend</code> import rendered as a converged multi-bounce path-traced film with cinema ease and physical Cycles area lights.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture & Quick Start -->
+    <section id="architecture">
+      <div class="section-head">
+        <div>
+          <h2>Engine Architecture &amp; Quick Start</h2>
+          <p class="sub">Everything runs natively on Apple Silicon Metal 3.1 with zero cloud fees and zero third-party engine runtime.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/preslife/halflight/releases/download/v1.0.0/Halflight-1.0-AppleSilicon.dmg" download>Download Halflight-1.0-AppleSilicon.dmg</a>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Standalone Halflight.app</h3>
+          <ul>
+            <li>Chunked <code>MTLAccelerationStructure</code> BVH up to 21.5M+ triangles</li>
+            <li>8-bounce unbiased path tracer + 2D CDF HDRI MIS</li>
+            <li>Cycles Principled BSDF v2: Turquin multi-scattering GGX, Burley rough diffuse, Charlie sheen, dual-lobe clearcoat, 24K gold guard</li>
+            <li>Live ReSTIR DI + Online NRC GI + Apple <code>MTLFXTemporalScaler</code></li>
+            <li>Universal <code>.blend</code> auto-baker + live Blender <kbd>Cmd</kbd>+<kbd>S</kbd> reload</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>AuroraEngine Phase 3 Core</h3>
+          <ul>
+            <li>Split Static / Dynamic Dual-TLAS (~70× smaller per-frame rebuild for moving traffic &amp; rigged characters)</li>
+            <li>Packed half-res demodulated ReSTIR DI for up to 48 local streetlamps &amp; fires (+57% median night FPS)</li>
+            <li>Incremental terrain-only BLAS rebuild for live sculpting</li>
+            <li>On-demand 3-bounce Cinema PT (<kbd>H</kbd>) + calibrated AgX Medium High Contrast (<kbd>G</kbd>)</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>Studio Keyboard Shortcuts</h3>
+          <ul>
+            <li><kbd>Tab</kbd> Toggle frosted-glass Studio Inspector</li>
+            <li><kbd>T</kbd> Switch Real-Time ReSTIR ↔ Live 8-Bounce Path Tracer</li>
+            <li><kbd>F</kbd> Toggle Fly / Grounded Walk (<kbd>WASD</kbd> + Mouse)</li>
+            <li><kbd>K</kbd> Add walkthrough camera keyframe</li>
+            <li><kbd>P</kbd> Save high-resolution PNG snapshot</li>
+            <li><kbd>Cmd</kbd>+<kbd>O</kbd> Open scene &nbsp;•&nbsp; <kbd>Cmd</kbd>+<kbd>E</kbd> Export MP4 film</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Halflight 1.0 • Native Apple Silicon Metal 3.1 Engine (Rust + Objective-C++ + MSL)</span>
+    <span>Tested &amp; benchmarked on Apple M1 Pro (32 GB, macOS)</span>
+  </footer>
+
+  <!-- Native HTML5 Modal Lightbox -->
+  <dialog id="lightbox" aria-label="Full resolution image preview">
+    <div class="lb-bar">
+      <span class="lb-title" id="lb-title"></span>
+      <div class="lb-actions">
+        <a class="btn" id="lb-full-link" href="#" target="_blank" rel="noopener">Open Full 4K PNG</a>
+        <button class="btn" id="lb-close" type="button" aria-label="Close preview">Close</button>
+      </div>
+    </div>
+    <div class="lb-img-wrap">
+      <img id="lb-img" src="" alt="" />
+    </div>
+  </dialog>
+
+  <script>
+    // Category filters
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#gallery-grid .card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.filter;
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        cards.forEach((card) => {
+          card.hidden = cat !== 'all' && !card.dataset.cat.split(' ').includes(cat);
+        });
+      });
+    });
+
+    // Interactive Before/After comparison sliders
+    document.querySelectorAll('.compare-stage').forEach((stage) => {
+      const range = stage.querySelector('.compare-range');
+      const update = () => stage.style.setProperty('--pos', range.value + '%');
+      range.addEventListener('input', update);
+      update();
+    });
+
+    // Native <dialog> lightbox with light-dismiss backdrop click
+    const dialog = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbLink = document.getElementById('lb-full-link');
+    document.querySelectorAll('[data-full]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const img = el.querySelector('img');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbTitle.textContent = el.dataset.title || img.alt;
+        lbLink.href = el.dataset.full;
+        dialog.showModal();
+      });
+    });
+    document.getElementById('lb-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  </script>
+</body>
+</html>

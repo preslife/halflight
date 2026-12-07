@@ -1,0 +1,9 @@
+HALFLIGHT 1.0 — END-USER LICENSE (FREE / PAY-WHAT-YOU-WANT BETA)
+
+1. Renders & Films: You own 100% of all still images, videos, and commercial
+   client deliverables you render using Halflight. No royalties, no watermarks.
+2. Application Use: Free for personal, educational, studio, and commercial use
+   on Apple Silicon Macs.
+3. Redistribution: Please link others to the official Gumroad download page
+   rather than re-uploading the installer binary elsewhere.
+4. Warranty: Provided as-is during the Apple Silicon Beta.

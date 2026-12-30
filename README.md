@@ -11,6 +11,10 @@ Halflight is a native Metal renderer for architectural stills and films. Open a 
 
 [Pay what you want on Gumroad](https://genesispeak.gumroad.com/l/halflight-mac). The app is free, with £9 suggested.
 
+**[▶ Watch the Halflight 2.0 trailer](https://preslife.github.io/halflight/watch.html)** · 38 seconds · [Download the original MP4](https://github.com/preslife/halflight/releases/download/v2.0.0/Halflight-2.0-Launch.mp4)
+
+[![Play the Halflight 2.0 launch film for Apple Silicon](media/halflight-2.0-poster.jpg)](https://preslife.github.io/halflight/watch.html)
+
 ## What’s new in 2.0
 
 - **Light and materials** — More targeted sampling of small lights and indirect illumination, tighter highlights, view-dependent colours and Principled sheen on supported Blender materials.

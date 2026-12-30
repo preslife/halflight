@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Halflight 2.0 — Launch film</title>
+  <meta name="description" content="Watch Halflight 2.0 render marble, candlelight and a rain-soaked London street on Apple Silicon.">
+  <meta property="og:title" content="Halflight 2.0 — Launch film">
+  <meta property="og:image" content="https://preslife.github.io/halflight/media/halflight-2.0-poster.jpg">
+  <meta property="og:image:alt" content="Halflight 2.0, a renderer for Apple Silicon">
+  <link rel="icon" href="media/icon_256.png">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 22px 4vw; min-height: 100svh;
+      display: grid; place-items: center;
+      font: 16px/1.5 system-ui, sans-serif; color: #eef1f7;
+      background: radial-gradient(ellipse at 5% 30%, #211b15, transparent 47%),
+                  radial-gradient(ellipse at 90% 70%, #0c1c30, transparent 65%), #06090e;
+    }
+    main { width: min(92vw, 1320px, max(700px, calc((100svh - 180px) * 16 / 9))); }
+    header, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+    header { margin-bottom: 18px; }
+    h1 { font-size: clamp(1.25rem, 2.6vw, 2rem); font-weight: 560; letter-spacing: -.04em; margin: 0; }
+    em { font-family: Georgia, serif; font-weight: 400; color: #f5cd8e; }
+    a { color: #f5cd8e; text-underline-offset: .25em; }
+    a:hover { color: white; }
+    :focus-visible { outline: 3px solid #99c6ff; outline-offset: 5px; }
+    .download { display: inline-flex; padding: 10px 18px; border: 1px solid #ab8b5d; border-radius: 40px;
+      font-weight: 550; font-size: .9rem; text-decoration: none; }
+    .download:hover { background: #31251a; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: black;
+      border-radius: 12px; box-shadow: 0 0 0 1px #ffffff21, 0 16px 50px #0005; }
+    footer { margin-top: 18px; font-size: .9rem; color: #bcc6d5; }
+    details { margin-top: 14px; color: #acb7c9; font-size: .9rem; }
+    summary { cursor: pointer; width: fit-content; }
+    p { max-width: 72ch; margin: 8px 0; }
+    @media (max-width: 650px) {
+      body { padding-top: 8svh; align-items: start; }
+      .download { padding: 10px 12px; }
+      footer { gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Halflight <em>2.0</em></h1>
+      <a class="download" href="https://github.com/preslife/halflight/releases/tag/v2.0.0">Get Halflight for Mac</a>
+    </header>
+    <video controls playsinline preload="metadata" width="1920" height="1080" aria-label="Halflight 2.0 launch film" aria-describedby="description"
+           poster="media/halflight-2.0-poster.jpg" src="media/halflight-2.0.mp4">
+      Your browser cannot play this film. Use the MP4 download below.
+    </video>
+    <footer>
+      <span>Launch film &nbsp;·&nbsp; 0:38 &nbsp;·&nbsp; 1080p</span>
+      <a href="https://github.com/preslife/halflight/releases/download/v2.0.0/Halflight-2.0-Launch.mp4">Download original MP4 (82 MB)</a>
+    </footer>
+    <details>
+      <summary>Film description</summary>
+      <p id="description">A gold and blue arch introduces Halflight 2.0 for Apple Silicon. A wireframe fades into a candlelit mausoleum. The camera glides past crystal chandeliers, a marble staircase and a gilded chamber. Rain falls on Ludgate, where street lamps reflect in puddles. A live preview of the Calyx Forum and a montage of architectural stills lead back to the Halflight title. The soundtrack contains music and sound effects without dialogue.</p>
+    </details>
+  </main>
+</body>
+</html>
